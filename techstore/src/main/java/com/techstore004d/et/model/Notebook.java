@@ -1,5 +1,36 @@
 package com.techstore004d.et.model;
 
-public class Notebook {
+public class Notebook extends Dispositivos{
+    private String tarjetaGrafica;
+    private int ramGB;
     
+    public Notebook(int id, String codigo, String marca, String modelo, String estado, int precioReparacion,
+            int tiempoDias, int costoPieza, String tarjetaGrafica, int ramGB) {
+        super(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza);
+        this.tarjetaGrafica = tarjetaGrafica;
+        this.ramGB = ramGB;
+    }
+
+    public String getTarjetaGrafica() {
+        return tarjetaGrafica;
+    }
+    public void setTarjetaGrafica(String tarjetaGrafica) {
+        this.tarjetaGrafica = tarjetaGrafica;
+    }
+    public int getRamGB() {
+        return ramGB;
+    }
+    public void setRamGB(int ramGB) {
+        this.ramGB = ramGB;
+    }
+
+    @Override
+    public String getTipo() {
+        return "NOTEBOOK";
+    }
+
+    @Override
+    public int calcularPresupuestoReparacion() {
+        return getCostoPieza() + getPrecioReparacion();
+    }
 }
