@@ -1,6 +1,6 @@
 package com.techstore004d.et.model;
 
-public abstract class Dispositivos {
+public abstract class Dispositivos implements ProblemaDispositivo{
     private int id;
     private String codigo;
     private String marca;
@@ -82,4 +82,9 @@ public abstract class Dispositivos {
     public abstract String getTipo();
 
     public abstract int calcularPresupuestoReparacion();
+
+    @Override 
+    public void descripcionPropblema() {
+        System.out.println("Descripción del problema");
+    }
 }

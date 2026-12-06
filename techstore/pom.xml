@@ -12,5 +12,6 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
     </properties>
+    // Agregue las dependencias de java fx y la de database
 
 </project>

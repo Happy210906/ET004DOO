@@ -33,4 +33,9 @@ public class Notebook extends Dispositivos{
     public int calcularPresupuestoReparacion() {
         return getCostoPieza() + getPrecioReparacion();
     }
+
+    @Override
+    public void descripcionPropblema() {
+        super.descripcionPropblema();
+    }
 }
