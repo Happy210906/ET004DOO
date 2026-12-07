@@ -3,7 +3,14 @@ package com.techstore004d.et.model;
 public class Smartphone extends Dispositivos{
     private int almacenamientoGB;
     private int camaraMp;
-    
+
+    public Smartphone(String codigo, String marca, String modelo, String estado, int precioReparacion, int tiempoDias,
+            int costoPieza, int almacenamientoGB, int camaraMp) {
+        super(codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza);
+        this.almacenamientoGB = almacenamientoGB;
+        this.camaraMp = camaraMp;
+    }
+
     public Smartphone(int id, String codigo, String marca, String modelo, String estado, int precioReparacion,
             int tiempoDias, int costoPieza, int almacenamientoGB, int camaraMp) {
         super(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza);
@@ -11,6 +18,7 @@ public class Smartphone extends Dispositivos{
         this.camaraMp = camaraMp;
     }
 
+    
     public int getAlmacenamientoGB() {
         return almacenamientoGB;
     }
@@ -32,6 +40,11 @@ public class Smartphone extends Dispositivos{
     @Override
     public int calcularPresupuestoReparacion() {
         return getCostoPieza() + getPrecioReparacion();
+    }
+
+    @Override
+    public Srtring getDetalles() {
+        return "Almacenamiento" + getAlmacenamientoGB() + " GB | Cámara: " + getCamaraMp() + " Mp";
     }
 
     @Override

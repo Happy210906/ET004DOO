@@ -4,6 +4,13 @@ public class Notebook extends Dispositivos{
     private String tarjetaGrafica;
     private int ramGB;
     
+    public Notebook(String codigo, String marca, String modelo, String estado, int precioReparacion, int tiempoDias,
+            int costoPieza, String tarjetaGrafica, int ramGB) {
+        super(codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza);
+        this.tarjetaGrafica = tarjetaGrafica;
+        this.ramGB = ramGB;
+    }
+
     public Notebook(int id, String codigo, String marca, String modelo, String estado, int precioReparacion,
             int tiempoDias, int costoPieza, String tarjetaGrafica, int ramGB) {
         super(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza);
@@ -11,6 +18,7 @@ public class Notebook extends Dispositivos{
         this.ramGB = ramGB;
     }
 
+    
     public String getTarjetaGrafica() {
         return tarjetaGrafica;
     }
@@ -32,6 +40,11 @@ public class Notebook extends Dispositivos{
     @Override
     public int calcularPresupuestoReparacion() {
         return getCostoPieza() + getPrecioReparacion();
+    }
+
+    @Override
+    public Srtring getDetalles() {
+        return "Tarjeta gráfica: " + getTarjetaGrafica() + " | Ram: " + getRamGB() + " GB";
     }
 
     @Override

@@ -3,6 +3,13 @@ package com.techstore004d.et.model;
 public class Consola extends Dispositivos {
     private int cantidadControles;
     private boolean juegoIncluido;
+    
+    public Consola(String codigo, String marca, String modelo, String estado, int precioReparacion, int tiempoDias,
+            int costoPieza, int cantidadControles, boolean juegoIncluido) {
+        super(codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza);
+        this.cantidadControles = cantidadControles;
+        this.juegoIncluido = juegoIncluido;
+    }
 
     public Consola(int id, String codigo, String marca, String modelo, String estado, int precioReparacion,
             int tiempoDias, int costoPieza, int cantidadControles, boolean juegoIncluido) {
@@ -10,6 +17,7 @@ public class Consola extends Dispositivos {
         this.cantidadControles = cantidadControles;
         this.juegoIncluido = juegoIncluido;
     }
+
     
     public int getCantidadControles() {
         return cantidadControles;
@@ -32,6 +40,11 @@ public class Consola extends Dispositivos {
     @Override
     public int calcularPresupuestoReparacion() {
         return getCostoPieza() + getPrecioReparacion();
+    }
+
+    @Override
+    public Srtring getDetalles() {
+        return "Cantidad controles: " + getCantidadControles() + " | ¿Juego incluido?" + isJuegoIncluido();
     }
 
     @Override

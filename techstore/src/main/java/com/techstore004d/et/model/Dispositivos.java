@@ -11,6 +11,17 @@ public abstract class Dispositivos implements ProblemaDispositivo{
     private int costoPieza;
 
     
+    public Dispositivos(String codigo, String marca, String modelo, String estado, int precioReparacion, int tiempoDias,
+            int costoPieza) {
+        this.codigo = codigo;
+        this.marca = marca;
+        this.modelo = modelo;
+        this.estado = estado;
+        this.precioReparacion = precioReparacion;
+        this.tiempoDias = tiempoDias;
+        this.costoPieza = costoPieza;
+    }
+
     public Dispositivos(int id, String codigo, String marca, String modelo, String estado, int precioReparacion,
             int tiempoDias, int costoPieza) {
         this.id = id;
@@ -22,6 +33,7 @@ public abstract class Dispositivos implements ProblemaDispositivo{
         this.tiempoDias = tiempoDias;
         this.costoPieza = costoPieza;
     }
+    
 
     public int getId() {
         return id;
@@ -82,6 +94,8 @@ public abstract class Dispositivos implements ProblemaDispositivo{
     public abstract String getTipo();
 
     public abstract int calcularPresupuestoReparacion();
+
+    public abstract Srtring getDetalles();
 
     @Override 
     public void descripcionPropblema() {
