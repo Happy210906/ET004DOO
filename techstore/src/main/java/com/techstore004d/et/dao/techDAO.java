@@ -2,80 +2,147 @@ package com.techstore004d.et.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+import javax.lang.model.util.Types;
+
 import com.techstore004d.et.database.ConexionDB;
 import com.techstore004d.et.model.Cliente;
+import com.techstore004d.et.model.Consola;
 import com.techstore004d.et.model.Dispositivos;
+import com.techstore004d.et.model.Notebook;
+import com.techstore004d.et.model.Smartphone;
 
 public class techDAO {
     // Implementa el interfaz DAO PreparedStatement
-
-    public boolean guardarCliente(Cliente cliente) {
-        String sql = "INSERT INTO clientes (rut, nombre, apellido, telefono, correo) VALUES (?, ?, ?, ?, ?)";
+    public boolean guardadDispositivo(Dispositivos dispositivo) {
+        String sql = "INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, cliente.getRut());
-            ps.setString(2, cliente.getNombre());
-            ps.setString(3, cliente.getApellido());
-            ps.setString(4, cliente.getTelefono());
-            ps.setString(5, cliente.getCorreo());
+                ps.setString(1, dispositivo.getCodigo());
+                ps.setString(3, dispositivo.getMarca());
+                ps.setString(4, dispositivo.getModelo());
+                ps.setString(5, dispositivo.getEstado());
+                ps.setInt(6, dispositivo.getPrecioReparacion());
+                ps.setInt(7, dispositivo.getTiempoDias());
+                ps.setInt(8, dispositivo.getCostoPieza());
+                if (dispositivo instanceof Notebook notebook) {
+                    ps.setString(9, notebook.getTarjetaGrafica());
+                    ps.setInt(10, notebook.getRam());
+                    ps.setNull(11, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(14, Types.CHAR);
+                } else if (dispositivo instanceof Smartphone smartphone) {
+                    ps.setNull(9, Types.STRING);
+                    ps.setNull(10, Types.INTEGER);
+                    ps.setInt(11, smartphone.getAlmacenamientoGB());
+                    ps.setInt(12, smartphone.getCamaraMp());
+                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(14, Types.CHAR);
+                } else if (dispositivo instanceof Consola consola) {
+                    ps.setNull(9, Types.STRING);
+                    ps.setNull(10, Types.INTEGER);
+                    ps.setNull(11, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setInt(13, consola.getCantidadControles());
+                    ps.setString(14, consola.isJuegoIncluido()? "S" : "N");
+                }
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Error al guardar cliente" + e.getMessage());
-            return false;
+            System.out.println("Error al guardar dispositivo: " + e.getMessage());
         }
     }
 
-    public ArrayList<Cliente> obtenerClientes() {
-        ArrayList<Cliente> listaClientes = new ArrayList<>();
-        String sql = "SELECT id, rut, nombre, apellido, telefono, correo FROM clientes ORDER BY id ASC";
+    public ArrayList<Dispositivos> obtenerDispositivos() {
+        ArrayList<Dispositivos> listaDispositivos = new ArrayList<>();
+        String sql = "SELECT codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido FROM dispositivos ORDER BY id ASC";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                int id = rs.getInt("id");
-                String rut = rs.getString("rut");
-                String nombre = rs.getString("nombre");
-                String apellido = rs.getString("apellido");
-                String telefono = rs.getString("telefono");
-                String correo = rs.getString("correo");
-                Cliente cl = new Cliente(id, rut, nombre, apellido, telefono, correo);
-                listaClientes.add(cl);
+                while (rs.next()) {
+                    int id = rs.getInt("id");
+                    String tipo = rs.getString("tipo");
+                    String codigo = rs.getString("codigo");
+                    String marca = rs.getString("marca");
+                    String modelo = rs.getString("modelo");
+                    int precioReparacion = rs.getInt("precio_reparacion");
+                    int tiempoDias = rs.getInt("tiempo_dias");
+                    int costoPieza = rs.getInt("costo_pieza");
+                    if ("NOTEBOOK".equalsIgnoreCase(tipo)) {
+                        String tarjetaGrafica = rs.getString("trajeta_grafica");
+                        int ramGB = rs.getInt("ram_gb");
+                        Dispositivos dispo = new Notebook(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, tarjetaGrafica, ramGB);
+                        listaDispositivos.add(dispo);
+                    } else if ("SMARTPHONE".equalsIgnoreCase(tipo)) {
+                        int almacenamientoGB = rs.getInt("almacenamiento_gb");
+                        int camaraMp = rs.getInt("camara_mp");
+                        Dispositivo dispo = new Smartphone(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, almacenamientoGB, camaraMp);
+                        listaDispositivos.add(dispo);
+                    } else if ("CONSOLA".equalsIgnoreCase(tipo)) {
+                        int cantidadControles = rs.getInt("cantidad_controles");
+                        String juegoIncluidos = rs.getString("juego_incluido");
+                        Dispositivo dispo = new Consola(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, cantidadControles, juegoIncluido);
+                        listaDispositivos.add(dispo);
+                    }
+                }
+            } catch (SQLException e) {
+                System.out.println("Error al listar dispositivos: " + e.getMessage());
             }
-        } catch (SQLException e) {
-            System.out.println("Error al guardar cliente" + e.getMessage());
-            return false;
-        }
-        return listaClientes;
+        return listaDispositivos;
     }
 
-    public boolean actualizarCliente(Cliente cliente) {
-        String sql = "UPDATE clientes SET rut=?, nombre=?, apellido=?, telefono=?, correo=? WHERE id=?";
+    public boolean actualizarDispositivo(Dispositivos dispositivo) {
+        String sql = "UPDATE dispositivos SET codigo=?, tipo=?, marca=?, modelo=?, estado=?, precio_reparacion=?, tiempo_dias=?, costo_pieza=?, tarjeta_graifca=?, ram_gb=?, almacenamiento_gb=?, camara_mp=?, cantidad_controles=?, juego_incluido=? WHERE id=?";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, cliente.getRut());
-            ps.setString(2, cliente.getNombre());
-            ps.setString(3, cliente.getApellido());
-            ps.setString(4, cliente.getTelefono());
-            ps.setString(5, cliente.getCorreo());
-            ps.setInt(6, cliente.getId());
+                ps.setString(1, dispositivo.getCodigo());
+                ps.setString(3, dispositivo.getMarca());
+                ps.setString(4, dispositivo.getModelo());
+                ps.setString(5, dispositivo.getEstado());
+                ps.setInt(6, dispositivo.getPrecioReparacion());
+                ps.setInt(7, dispositivo.getTiempoDias());
+                ps.setInt(8, dispositivo.getCostoPieza());
+                if (dispositivo instanceof Notebook notebook) {
+                    ps.setString(9, notebook.getTarjetaGrafica());
+                    ps.setInt(10, notebook.getRam());
+                    ps.setNull(11, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(14, Types.CHAR);
+                } else if (dispositivo instanceof Smartphone smartphone) {
+                    ps.setNull(9, Types.STRING);
+                    ps.setNull(10, Types.INTEGER);
+                    ps.setInt(11, smartphone.getAlmacenamientoGB());
+                    ps.setInt(12, smartphone.getCamaraMp());
+                    ps.setNull(13, Types.INTEGER);
+                    ps.setNull(14, Types.CHAR);
+                } else if (dispositivo instanceof Consola consola) {
+                    ps.setNull(9, Types.STRING);
+                    ps.setNull(10, Types.INTEGER);
+                    ps.setNull(11, Types.INTEGER);
+                    ps.setNull(12, Types.INTEGER);
+                    ps.setInt(13, consola.getCantidadControles());
+                    ps.setString(14, consola.isJuegoIncluido()? "S" : "N");
+                }
+                ps.setInt(15, dispositivo.getId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Error al guardar cliente" + e.getMessage());
+            System.out.println("Error al actualizar dispositivo: " + e.getMessage());
             return false;
         }
     }
 
-    public boolean eliminarCliente (int id) {
-        String sql = "DELETE FROM clientes WHERE id=?";
+    public boolean eliminarDispositivo(int id) {
+        String sql = "DELETE FROM dispositivos WHERE id=?";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Error al eliminar cliente" + e.getMessage());
+            System.out.println("Error al eliminar dispositivo: " + e.getMessage());
             return false;
         }
     }
