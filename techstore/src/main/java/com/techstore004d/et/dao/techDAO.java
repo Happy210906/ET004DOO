@@ -30,7 +30,7 @@ public class TechDAO {
                 ps.setInt(8, dispositivo.getCostoPieza());
                 if (dispositivo instanceof Notebook notebook) {
                     ps.setString(9, notebook.getTarjetaGrafica());
-                    ps.setInt(10, notebook.getRam());
+                    ps.setInt(10, notebook.getRamGB());
                     ps.setNull(11, Types.INTEGER);
                     ps.setNull(12, Types.INTEGER);
                     ps.setNull(13, Types.INTEGER);
@@ -68,6 +68,7 @@ public class TechDAO {
                     String codigo = rs.getString("codigo");
                     String marca = rs.getString("marca");
                     String modelo = rs.getString("modelo");
+                    String estado = rs.getString("estado");
                     int precioReparacion = rs.getInt("precio_reparacion");
                     int tiempoDias = rs.getInt("tiempo_dias");
                     int costoPieza = rs.getInt("costo_pieza");
@@ -79,12 +80,12 @@ public class TechDAO {
                     } else if ("SMARTPHONE".equalsIgnoreCase(tipo)) {
                         int almacenamientoGB = rs.getInt("almacenamiento_gb");
                         int camaraMp = rs.getInt("camara_mp");
-                        Dispositivo dispo = new Smartphone(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, almacenamientoGB, camaraMp);
+                        Dispositivos dispo = new Smartphone(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, almacenamientoGB, camaraMp);
                         listaDispositivos.add(dispo);
                     } else if ("CONSOLA".equalsIgnoreCase(tipo)) {
                         int cantidadControles = rs.getInt("cantidad_controles");
                         String juegoIncluidos = rs.getString("juego_incluido");
-                        Dispositivo dispo = new Consola(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, cantidadControles, juegoIncluido);
+                        Dispositivos dispo = new Consola(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, cantidadControles, juegoIncluido);
                         listaDispositivos.add(dispo);
                     }
                 }
@@ -107,7 +108,7 @@ public class TechDAO {
                 ps.setInt(8, dispositivo.getCostoPieza());
                 if (dispositivo instanceof Notebook notebook) {
                     ps.setString(9, notebook.getTarjetaGrafica());
-                    ps.setInt(10, notebook.getRam());
+                    ps.setInt(10, notebook.getRamGB());
                     ps.setNull(11, Types.INTEGER);
                     ps.setNull(12, Types.INTEGER);
                     ps.setNull(13, Types.INTEGER);

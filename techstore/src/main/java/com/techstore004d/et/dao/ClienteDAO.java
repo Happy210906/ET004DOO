@@ -46,7 +46,6 @@ public class ClienteDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error al listar cliente: " + e.getMessage());
-            return false;
         }
         return listaClientes;
     }
