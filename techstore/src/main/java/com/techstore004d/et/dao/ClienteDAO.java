@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 import com.techstore004d.et.database.ConexionDB;
 
-import main.java.com.techstore004d.et.model.Cliente;
+import com.techstore004d.et.model.Cliente;
 
 public class ClienteDAO {
 

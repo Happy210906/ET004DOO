@@ -43,7 +43,7 @@ public class Smartphone extends Dispositivos{
     }
 
     @Override
-    public Srtring getDetalles() {
+    public String getDetalles() {
         return "Almacenamiento" + getAlmacenamientoGB() + " GB | Cámara: " + getCamaraMp() + " Mp";
     }
 

@@ -15,7 +15,7 @@ import com.techstore004d.et.model.Dispositivos;
 import com.techstore004d.et.model.Notebook;
 import com.techstore004d.et.model.Smartphone;
 
-public class techDAO {
+public class TechDAO {
     // Implementa el interfaz DAO PreparedStatement
     public boolean guardadDispositivo(Dispositivos dispositivo) {
         String sql = "INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";

@@ -43,7 +43,7 @@ public class Notebook extends Dispositivos{
     }
 
     @Override
-    public Srtring getDetalles() {
+    public String getDetalles() {
         return "Tarjeta gráfica: " + getTarjetaGrafica() + " | Ram: " + getRamGB() + " GB";
     }
 

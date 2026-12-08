@@ -95,7 +95,7 @@ public abstract class Dispositivos implements ProblemaDispositivo{
 
     public abstract int calcularPresupuestoReparacion();
 
-    public abstract Srtring getDetalles();
+    public abstract String getDetalles();
 
     @Override 
     public void descripcionPropblema() {

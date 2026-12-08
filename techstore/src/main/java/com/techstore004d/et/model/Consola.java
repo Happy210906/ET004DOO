@@ -43,7 +43,7 @@ public class Consola extends Dispositivos {
     }
 
     @Override
-    public Srtring getDetalles() {
+    public String getDetalles() {
         return "Cantidad controles: " + getCantidadControles() + " | ¿Juego incluido?" + isJuegoIncluido();
     }
 
