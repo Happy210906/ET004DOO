@@ -3,80 +3,29 @@ package com.techstore004d.et.controller;
 import java.util.ArrayList;
 
 import com.techstore004d.et.dao.TechDAO;
-import com.techstore004d.et.model.Consola;
 import com.techstore004d.et.model.Dispositivos;
-import com.techstore004d.et.model.Notebook;
-import com.techstore004d.et.model.Smartphone;
+import com.techstore004d.et.repository.DispositivoRepository;
 
 public class TechController {
-    private TechDAO techDao;
+    private  DispositivoRepository dispositivoRepository;
+
     public TechController(){
-        this.techDao = new TechDAO();
+        this.dispositivoRepository = new DispositivoRepository(new TechDAO());
     }
 
-    public boolean registrar_equipo(int id,String codigo,String tipo,String marca,String modelo,String estado,int precio_reparacion,int tiempo_dias,int costo_pieza,String tarjeta_graifca,int ram_gb,int almacenamiento_gb,int camara_mp,int cantidad_controles,boolean juego_incluido){
-        if (codigo == null || codigo.isBlank()||
-            tipo == null || tipo.isBlank()||
-            marca == null || marca.isBlank()||
-            modelo == null || modelo.isBlank()|| 
-            estado == null || estado.isBlank()||
-            precio_reparacion == 0 ||
-            tiempo_dias == 0 ||
-            costo_pieza == 0)return false;
-        try {
-            if ("NOTEBOOK".equalsIgnoreCase(tipo)){
-                Dispositivos nuevo = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
-                return techDao.guardadDispositivo(nuevo);
-
-            }
-            else if ("CONSOLA".equalsIgnoreCase(tipo)){
-                Dispositivos nuevo = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza ,cantidad_controles, juego_incluido);
-                return techDao.guardadDispositivo(nuevo);
-
-            }
-            else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
-                Dispositivos nuevo = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp);
-                return techDao.guardadDispositivo(nuevo);
-            }
-            else {
-                return false;
-            }
-        } catch (Exception e) {
-            System.out.println("error intente denuevo");
-            return false;
-        }
-    }
-    public boolean actualizar_equipo(int id,String codigo,String tipo,String marca,String modelo,String estado,int precio_reparacion,int tiempo_dias,int costo_pieza,String tarjeta_graifca,int ram_gb,int almacenamiento_gb,int camara_mp,int cantidad_controles,boolean juego_incluido){
-    if (id <= 0)return false;
-        try {
-            if ("NOTEBOOK".equalsIgnoreCase(tipo)){
-                Dispositivos actualizate = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
-                return techDao.actualizarDispositivo(actualizate);
-
-            }
-            else if ("CONSOLA".equalsIgnoreCase(tipo)){
-                Dispositivos actualizate = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza,cantidad_controles, juego_incluido);
-                return techDao.actualizarDispositivo(actualizate);
-
-            }
-            else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
-                Dispositivos actualizate = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza, almacenamiento_gb, camara_mp);
-                return techDao.actualizarDispositivo(actualizate);
-            }
-            else {
-                return false;
-            }
-        } catch (Exception e) {
-            System.out.println("error intente denuevo");
-            return false;
-        }
-    }
-    public ArrayList<Dispositivos> obtener_equipos(){
-        return techDao.obtenerDispositivos();
-    }
-    public boolean eliminar_equipo(int id){
-        if (id <= 0) return false;
-        return techDao.eliminarDispositivo(id);
+    public void registrar_dispo(Dispositivos dispo){
+        dispositivoRepository.registrar(dispo);
     }
     
+    public ArrayList<Dispositivos> obtener_Dispositivos(){
+        return dispositivoRepository.listar();
+    }
+
+    public void eliminar_dispositivo(Dispositivos dispo){
+        dispositivoRepository.eliminar(dispo);
+    }
+
+    public boolean actualizar_dispositivo(Dispositivos dispo){
+        return dispositivoRepository.actualizar(dispo);
+    }
 }
