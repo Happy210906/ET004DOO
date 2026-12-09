@@ -1,5 +1,4 @@
 package com.techstore004d.et;
-
 import com.techstore004d.et.view.ViewTech;
 
 import javafx.application.Application;
