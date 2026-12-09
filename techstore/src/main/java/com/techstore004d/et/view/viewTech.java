@@ -3,10 +3,14 @@ package com.techstore004d.et.view;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
 
 import com.techstore004d.et.controller.TechController;
 import com.techstore004d.et.model.Dispositivos;
@@ -14,10 +18,10 @@ import com.techstore004d.et.model.Dispositivos;
 public class ViewTech{
     private TableView<Dispositivos> tablaDispositivos;
     private TechController techController;
+    TextField txtbuscar;
 
     public ViewTech(){
         techController = new TechController();
-
         configurarTabla();
         cargarDispositivos();
     }
@@ -49,11 +53,29 @@ public class ViewTech{
         TableColumn<Dispositivos, Integer> colcostopiezas = new TableColumn<>("CostoPieza");
         colcostopiezas.setCellValueFactory(new PropertyValueFactory<>("costoPieza"));
 
-        tablaDispositivos.getColumns().addAll(coltipo, colcodigo, colmarca, colmodelo, colestado, colprecioreparacion, coltiempodias, colcostopiezas);
+        TableColumn<Dispositivos, Integer> colalmacenamiento = new TableColumn<>("AlmacenamientoGB");
+        colalmacenamiento.setCellValueFactory(new PropertyValueFactory<>("almacenamientoGB"));
+
+        TableColumn<Dispositivos, Integer> colcamaramp = new TableColumn<>("CamaraMP");
+        colcamaramp.setCellValueFactory(new PropertyValueFactory<>("camaraMp"));
+
+        TableColumn<Dispositivos, String> coltarjetagrafica = new TableColumn<>("TarjetaGrafica");
+        coltarjetagrafica.setCellValueFactory(new PropertyValueFactory<>("tarjetaGrafica"));
+
+        TableColumn<Dispositivos, Integer> colramgb = new TableColumn<>("RamGB");
+        colramgb.setCellValueFactory(new PropertyValueFactory<>("ramGB"));
+
+        TableColumn<Dispositivos, Integer> colcantidadcontroles = new TableColumn<>("CantidadControles");
+        colcantidadcontroles.setCellValueFactory(new PropertyValueFactory<>("cantidadControles"));
+
+        TableColumn<Dispositivos, Boolean> coljuegoincluido = new TableColumn<>("JuegoIncluido");
+        coljuegoincluido.setCellValueFactory(new PropertyValueFactory<>("juegoIncluido"));
+
+        tablaDispositivos.getColumns().addAll(coltipo, colcodigo, colmarca, colmodelo, colestado, colprecioreparacion, coltiempodias, colcostopiezas, colalmacenamiento, colcamaramp, coltarjetagrafica, colramgb, colcantidadcontroles, coljuegoincluido);
     }
 
     private void cargarDispositivos(){
-        ObservableList<Dispositivos> dispositivos = FXCollections.observableArrayList(techController.getDispositivos());
+        ObservableList<Dispositivos> dispositivos = FXCollections.observableArrayList(techController.obtener_equipos());
 
         tablaDispositivos.setItems(dispositivos);
     }
