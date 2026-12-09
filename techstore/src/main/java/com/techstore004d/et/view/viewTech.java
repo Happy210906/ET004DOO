@@ -3,24 +3,39 @@ package com.techstore004d.et.view;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.scene.control.Label;
+import java.util.Optional;
 
 import com.techstore004d.et.controller.TechController;
 import com.techstore004d.et.model.Dispositivos;
 
-public class viewTech{
+public class ViewTech{
     private TableView<Dispositivos> tablaDispositivos;
     private TechController techController;
-    TextField txtbuscar;
+    private TextField txtbuscar;
+    private ObservableList<Dispositivos> listaCompleta;
+    private HBox hboxbotones;
+    private Label lbldetalles;
 
-    public viewTech(){
+    public ViewTech(){
         techController = new TechController();
         configurarTabla();
+        configurarbuscador();
+        lbldetalles = new Label();
         cargarDispositivos();
+        configurarbotones();
     }
     private void configurarTabla(){
 
@@ -70,15 +85,105 @@ public class viewTech{
 
         tablaDispositivos.getColumns().addAll(coltipo, colcodigo, colmarca, colmodelo, colestado, colprecioreparacion, coltiempodias, colcostopiezas, colalmacenamiento, colcamaramp, coltarjetagrafica, colramgb, colcantidadcontroles, coljuegoincluido);
     }
+    private void configurarbuscador(){
+        txtbuscar = new TextField();
+        txtbuscar.setPromptText("Buscar dispositivo por codigo, marca o modelo: ");
+        txtbuscar.textProperty().addListener((observable, oldvalue, newValue) -> {
+            if (newValue == null || newValue.isBlank()) {
+            tablaDispositivos.setItems(listaCompleta);
+        }else{
+            String filtro  = newValue.toLowerCase(); {
+            ObservableList<Dispositivos> filtrados= FXCollections.observableArrayList();
+            for (Dispositivos d : listaCompleta){
+                if (d.getCodigo().toLowerCase().contains(filtro) || d.getMarca().toLowerCase().contains(filtro) || d.getModelo().toLowerCase().contains(filtro)) {
+                    filtrados.add(d);
+                }
+            };
+            tablaDispositivos.setItems(filtrados);
+            }
+        }
+        });
+
+    }
 
     private void cargarDispositivos(){
-        ObservableList<Dispositivos> dispositivos = FXCollections.observableArrayList(techController.obtener_equipos());
+        listaCompleta = FXCollections.observableArrayList(techController.obtener_equipos());
+        tablaDispositivos.setItems(listaCompleta);
 
-        tablaDispositivos.setItems(dispositivos);
+        int total = listaCompleta.size();
+        int recibidos = 0;
+        int reparados = 0;
+        int entregados = 0;
+        int totalIngresos = 0;
+
+        for (Dispositivos d : listaCompleta){
+            totalIngresos += d.getPrecioReparacion();
+            if ("Recibido".equalsIgnoreCase(d.getEstado())) {
+                recibidos++;
+            }else if ("Reparado".equalsIgnoreCase(d.getEstado())) {
+                reparados++;
+            }else if ("Entregado".equalsIgnoreCase(d.getEstado())) {
+                entregados++;
+            }
+        }
+        lbldetalles.setText("Total equipos: " + total + " Recibidos: " + recibidos + " Reparados: " + reparados + " Entregados: " + entregados + "Total reparaciones: $" + totalIngresos);
+    }   
+
+    private void configurarbotones(){
+        Button btnnuevo = new Button("Nuevo");
+        btnnuevo.setOnAction(e -> {
+            TechViewFormulario form = new TechViewFormulario();
+            Stage stageform = new Stage();
+            stageform.setScene(form.formularioScene());
+            stageform.initModality(Modality.APPLICATION_MODAL);
+            stageform.setTitle("Nuevo dispositivo.");
+            stageform.showAndWait();
+            cargarDispositivos();
+        });
+
+        Button btneditar = new Button("Editar");
+        btneditar.setOnAction(e -> {
+        Dispositivos seleccionado = tablaDispositivos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert alerta  = new Alert(Alert.AlertType.WARNING);
+            alerta.setContentText("Selecciona un dispositivo de la tabla para editar.");
+            alerta.showAndWait();
+            return;
+        }
+        TechViewFormulario form = new TechViewFormulario(seleccionado);
+        Stage stageform = new Stage();
+        stageform.initModality(Modality.APPLICATION_MODAL);
+        stageform.setTitle("Editar dispositivo.");
+        stageform.setScene(form.formularioScene());
+        stageform.showAndWait();
+        cargarDispositivos();
+        });
+
+        Button btneliminar = new Button("Eliminar");
+        btneliminar.setOnAction(e -> {
+        Dispositivos seleccionado = tablaDispositivos.getSelectionModel().getSelectedItem();
+            if (seleccionado == null) {
+                Alert alerta = new Alert(Alert.AlertType.WARNING);
+                alerta.setContentText("Debes seleccionar un registro de dispositivo.");
+                alerta.showAndWait();
+                return;
+            }else{
+                Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION);
+                confirmar.setContentText("¿Quieres eliminar este dispositivo?" + seleccionado.getCodigo() + "?");
+                Optional<ButtonType> respuesta = confirmar.showAndWait();
+                if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+                    techController.eliminar_equipo(seleccionado.getId());
+                    cargarDispositivos();
+                }
+            }
+        });
+
+        hboxbotones = new HBox(10);
+        hboxbotones.getChildren().addAll(btnnuevo, btneditar, btneliminar);
     }
 
     public Scene dispositivosScene(){
-        VBox contenedor = new VBox(tablaDispositivos);
+        VBox contenedor = new VBox(10, txtbuscar, hboxbotones, tablaDispositivos);
 
         Scene escena = new Scene(contenedor, 800, 600);
 
