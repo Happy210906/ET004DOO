@@ -68,6 +68,7 @@ public class TechDAO {
                     String codigo = rs.getString("codigo");
                     String marca = rs.getString("marca");
                     String modelo = rs.getString("modelo");
+                    String estado = rs.getString("estado");
                     int precioReparacion = rs.getInt("precio_reparacion");
                     int tiempoDias = rs.getInt("tiempo_dias");
                     int costoPieza = rs.getInt("costo_pieza");
@@ -83,7 +84,7 @@ public class TechDAO {
                         listaDispositivos.add(dispo);
                     } else if ("CONSOLA".equalsIgnoreCase(tipo)) {
                         int cantidadControles = rs.getInt("cantidad_controles");
-                        String juegoIncluidos = rs.getString("juego_incluido");
+                        boolean juegoIncluido = rs.getBoolean("juego_incluido");
                         Dispositivo dispo = new Consola(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, cantidadControles, juegoIncluido);
                         listaDispositivos.add(dispo);
                     }
