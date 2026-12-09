@@ -9,9 +9,11 @@ import com.techstore004d.et.model.Notebook;
 import com.techstore004d.et.model.Smartphone;
 
 public class TechController {
-    private TechDAO techDao;
+
+    private TechDAO dispoDao;
+
     public TechController(){
-        this.techDao = new TechDAO();
+        this.dispoDao = new TechDAO();
     }
 
     public boolean registrar_equipo(int id,String codigo,String tipo,String marca,String modelo,String estado,int precio_reparacion,int tiempo_dias,int costo_pieza,String tarjeta_graifca,int ram_gb,int almacenamiento_gb,int camara_mp,int cantidad_controles,boolean juego_incluido){
@@ -26,17 +28,17 @@ public class TechController {
         try {
             if ("NOTEBOOK".equalsIgnoreCase(tipo)){
                 Dispositivos nuevo = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
-                return techDao.guardadDispositivo(nuevo);
+                return dispoDao.guardadDispositivo(nuevo);
 
             }
             else if ("CONSOLA".equalsIgnoreCase(tipo)){
                 Dispositivos nuevo = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza ,cantidad_controles, juego_incluido);
-                return techDao.guardadDispositivo(nuevo);
+                return dispoDao.guardadDispositivo(nuevo);
 
             }
             else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
                 Dispositivos nuevo = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp);
-                return techDao.guardadDispositivo(nuevo);
+                return dispoDao.guardadDispositivo(nuevo);
             }
             else {
                 return false;
@@ -51,17 +53,17 @@ public class TechController {
         try {
             if ("NOTEBOOK".equalsIgnoreCase(tipo)){
                 Dispositivos actualizate = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
-                return techDao.actualizarDispositivo(actualizate);
+                return dispoDao.actualizarDispositivo(actualizate);
 
             }
             else if ("CONSOLA".equalsIgnoreCase(tipo)){
                 Dispositivos actualizate = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza,cantidad_controles, juego_incluido);
-                return techDao.actualizarDispositivo(actualizate);
+                return dispoDao.actualizarDispositivo(actualizate);
 
             }
             else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
                 Dispositivos actualizate = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza, almacenamiento_gb, camara_mp);
-                return techDao.actualizarDispositivo(actualizate);
+                return dispoDao.actualizarDispositivo(actualizate);
             }
             else {
                 return false;
@@ -72,11 +74,11 @@ public class TechController {
         }
     }
     public ArrayList<Dispositivos> obtener_equipos(){
-        return techDao.obtenerDispositivos();
+        return dispoDao.obtenerDispositivos();
     }
     public boolean eliminar_equipo(int id){
         if (id <= 0) return false;
-        return techDao.eliminarDispositivo(id);
+        return dispoDao.eliminarDispositivo(id);
     }
     
 }
