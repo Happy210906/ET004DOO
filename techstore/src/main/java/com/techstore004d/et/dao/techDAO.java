@@ -4,12 +4,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 
-import javax.lang.model.util.Types;
-
 import com.techstore004d.et.database.ConexionDB;
-import com.techstore004d.et.model.Cliente;
 import com.techstore004d.et.model.Consola;
 import com.techstore004d.et.model.Dispositivos;
 import com.techstore004d.et.model.Notebook;
@@ -36,14 +34,14 @@ public class TechDAO {
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Smartphone smartphone) {
-                    ps.setNull(9, Types.STRING);
+                    ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setInt(11, smartphone.getAlmacenamientoGB());
                     ps.setInt(12, smartphone.getCamaraMp());
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Consola consola) {
-                    ps.setNull(9, Types.STRING);
+                    ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setNull(11, Types.INTEGER);
                     ps.setNull(12, Types.INTEGER);
@@ -54,6 +52,7 @@ public class TechDAO {
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Error al guardar dispositivo: " + e.getMessage());
+            return false;
         }
     }
 
@@ -88,7 +87,7 @@ public class TechDAO {
                         listaDispositivos.add(dispo);
                     } else if ("CONSOLA".equalsIgnoreCase(tipo)) {
                         int cantidadControles = rs.getInt("cantidad_controles");
-                        String juegoIncluidos = rs.getString("juego_incluido");
+                        boolean juegoIncluido = "S".equalsIgnoreCase(rs.getString("juego_incluido"));
                         Dispositivos dispo = new Consola(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, cantidadControles, juegoIncluido);
                         dispo.setIdCliente(idCliente);
                         listaDispositivos.add(dispo);
@@ -120,14 +119,14 @@ public class TechDAO {
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Smartphone smartphone) {
-                    ps.setNull(9, Types.STRING);
+                    ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setInt(11, smartphone.getAlmacenamientoGB());
                     ps.setInt(12, smartphone.getCamaraMp());
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Consola consola) {
-                    ps.setNull(9, Types.STRING);
+                    ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setNull(11, Types.INTEGER);
                     ps.setNull(12, Types.INTEGER);

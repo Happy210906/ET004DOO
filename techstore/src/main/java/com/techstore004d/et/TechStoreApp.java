@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 public class TechStoreApp extends Application{
     @Override
     public void start(Stage stage) {
-        viewTech vista = new viewTech();
+        ViewTech vista = new ViewTech();
         stage.setTitle("Servicios técnicos TECH");
         stage.setScene(vista.dispositivosScene());
         stage.show();
