@@ -9,6 +9,7 @@ public abstract class Dispositivos implements ProblemaDispositivo{
     private int precioReparacion;
     private int tiempoDias;
     private int costoPieza;
+    private int idCliente;
 
     
     public Dispositivos(String codigo, String marca, String modelo, String estado, int precioReparacion, int tiempoDias,
@@ -90,6 +91,14 @@ public abstract class Dispositivos implements ProblemaDispositivo{
     public void setCostoPieza(int costoPieza) {
         this.costoPieza = costoPieza;
     }
+    public int getIdCliente() {
+        return idCliente;
+    }
+
+    public void setIdCliente(int idCliente) {
+        this.idCliente = idCliente;
+    }
+
 
     public abstract String getTipo();
 
