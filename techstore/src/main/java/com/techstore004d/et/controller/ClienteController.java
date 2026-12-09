@@ -17,10 +17,11 @@ public class ClienteController {
         telefono == null || telefono.isBlank()||
         correo == null || correo.isBlank()) return false;
         try {
-            Cliente nuevo = new Cliente(rut, nombre, apellido, telefono, correo)
+            Cliente nuevo = new Cliente(rut, nombre, apellido, telefono, correo);
             return clienteDao.guardarCliente(nuevo);
         } catch (Exception e) {
             System.out.println("error");
+            return false;
         }
     }
     public boolean actualizar_cliente(int id,String rut,String nombre,String apellido,String telefono,String correo){

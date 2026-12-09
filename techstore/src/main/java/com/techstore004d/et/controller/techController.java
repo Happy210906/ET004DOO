@@ -24,18 +24,18 @@ public class TechController {
             tiempo_dias == 0 ||
             costo_pieza == 0)return false;
         try {
-            if (tipo == "NOTEBOOK"){
-                Dispositivos nuevo = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, cantidad_controles, tarjeta_graifca, ram_gb);
+            if ("NOTEBOOK".equalsIgnoreCase(tipo)){
+                Dispositivos nuevo = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
                 return techDao.guardadDispositivo(nuevo);
 
             }
-            else if (tipo == "CONSOLA"){
-                Dispositivos nuevo = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, cantidad_controles, id, juego_incluido);
+            else if ("CONSOLA".equalsIgnoreCase(tipo)){
+                Dispositivos nuevo = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza ,cantidad_controles, juego_incluido);
                 return techDao.guardadDispositivo(nuevo);
 
             }
-            else if (tipo == "SMARTPHONE"){
-                Dispositivos nuevo = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, cantidad_controles, almacenamiento_gb, camara_mp);
+            else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
+                Dispositivos nuevo = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp);
                 return techDao.guardadDispositivo(nuevo);
             }
             else {
@@ -49,18 +49,18 @@ public class TechController {
     public boolean actualizar_equipo(int id,String codigo,String tipo,String marca,String modelo,String estado,int precio_reparacion,int tiempo_dias,int costo_pieza,String tarjeta_graifca,int ram_gb,int almacenamiento_gb,int camara_mp,int cantidad_controles,boolean juego_incluido){
     if (id <= 0)return false;
         try {
-            if (tipo == "NOTEBOOK"){
-                Dispositivos actualizate = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, cantidad_controles, tarjeta_graifca, ram_gb);
+            if ("NOTEBOOK".equalsIgnoreCase(tipo)){
+                Dispositivos actualizate = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
                 return techDao.actualizarDispositivo(actualizate);
 
             }
-            else if (tipo == "CONSOLA"){
-                Dispositivos actualizate = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, cantidad_controles, id, juego_incluido);
+            else if ("CONSOLA".equalsIgnoreCase(tipo)){
+                Dispositivos actualizate = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza,cantidad_controles, juego_incluido);
                 return techDao.actualizarDispositivo(actualizate);
 
             }
-            else if (tipo == "SMARTPHONE"){
-                Dispositivos actualizate = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, cantidad_controles, almacenamiento_gb, camara_mp);
+            else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
+                Dispositivos actualizate = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza, almacenamiento_gb, camara_mp);
                 return techDao.actualizarDispositivo(actualizate);
             }
             else {
