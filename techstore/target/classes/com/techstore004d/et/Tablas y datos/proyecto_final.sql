@@ -48,3 +48,4 @@ COMMIT;
 -- Mostrar todas las tablas
 SELECT * FROM clientes;
 SELECT * FROM dispositivos;
+SELECT search_condition FROM user_constraints WHERE constraint_name = 'SYS_C008614';
