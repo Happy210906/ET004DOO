@@ -61,4 +61,9 @@ public class Cliente {
     public void setCorreo(String correo) {
         this.correo = correo;
     }
+
+    @Override
+    public String toString(){
+        return this.nombre + " " + this.apellido;
+    }
 }

@@ -151,7 +151,7 @@ public class TechViewFormulario {
                     txtCamaramp.clear();
                     txtCantidadcontroles.setDisable(true);
                     txtCantidadcontroles.clear();
-                    chkJuegoIncluido.setDisable(true);
+		            chkJuegoIncluido.setDisable(true);
                     chkJuegoIncluido.setSelected(false);
                     break;
                 case "CONSOLA":
