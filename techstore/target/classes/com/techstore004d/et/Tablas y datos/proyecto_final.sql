@@ -1,3 +1,6 @@
+DROP TABLE clientes CASCADE CONSTRAINT;
+DROP TABLE dispositivos CASCADE CONSTRAINT;
+
 -- Creación tabla clientes
 CREATE TABLE clientes (
     id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -23,7 +26,7 @@ CREATE TABLE dispositivos (
     ram_gb NUMBER(2) CHECK (ram_gb BETWEEN 16 AND 64),
     -- Elementos smartphone
     almacenamiento_gb NUMBER(3) CHECK (almacenamiento_gb BETWEEN 8 AND 256),
-    camara_mp NUMBER(3) CHECK (almacenamiento_gb BETWEEN 50 AND 400),
+    camara_mp NUMBER(3) CHECK (camara_mp BETWEEN 50 AND 400),
     -- Elementos consola
     cantidad_controles NUMBER(1) CHECK (cantidad_controles BETWEEN 1 AND 4),
     juego_incluido CHAR(1) CHECK (juego_incluido IN ('S', 'N')),
@@ -35,14 +38,9 @@ INSERT INTO clientes(rut, nombre, apellido, telefono, correo) VALUES ('11.111.11
 INSERT INTO clientes(rut, nombre, apellido, telefono, correo) VALUES ('22.333.444-5', 'Matias','Flores','+56998877762','matias.flo@gmail.com');
 INSERT INTO clientes(rut, nombre, apellido, telefono, correo) VALUES ('33.666.999-K', 'Franco','Peña','+5677744443','franco_p@yahoo.cl');
 
-INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, id_cliente)
-VALUES ('D001', 'NOTEBOOK', 'Lenovo', 'LOQ AX15', 'Recibido' ,40000, 3, 20000, 'Intel Core i7', 16, 'Notebook', 3);
-
-INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp, id_cliente)
-VALUES ('D002', 'SMARTPHONE', 'IPhone', '14 Pro Max', 'Entregado', 50000, 4, 25000, 256, 50, 2);
-
-INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, cantidad_controles, juego_incluido, id_cliente)
-VALUES ('DOO3', 'CONSOLA', 'PlayStation', '3 Slim', 'Reparado', 20000, 3, 15000, 2, 'N', 1);
+INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_grafica, ram_gb, id_cliente) VALUES ('D001', 'NOTEBOOK', 'Lenovo', 'LOQ AX15', 'Recibido' ,40000, 3, 20000, 'Intel Core i7', 16, 3);
+INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp, id_cliente) VALUES ('D002', 'SMARTPHONE', 'IPhone', '14 Pro Max', 'Entregado', 50000, 4, 25000, 256, 50, 2);
+INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, cantidad_controles, juego_incluido, id_cliente) VALUES ('D003', 'CONSOLA', 'PlayStation', '3 Slim', 'Reparado', 20000, 3, 15000, 2, 'N', 1);
 
 -- Confirmación
 COMMIT;

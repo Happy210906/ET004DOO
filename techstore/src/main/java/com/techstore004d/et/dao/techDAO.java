@@ -16,7 +16,7 @@ import com.techstore004d.et.model.Smartphone;
 public class TechDAO {
     // Implementa el interfaz DAO PreparedStatement
     public boolean guardarDispositivo(Dispositivos dispositivo) {
-        String sql = "INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido, id_cliente) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_grafica, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido, id_cliente) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, dispositivo.getCodigo());
@@ -27,6 +27,7 @@ public class TechDAO {
                 ps.setInt(7, dispositivo.getTiempoDias());
                 ps.setInt(8, dispositivo.getCostoPieza());
                 if (dispositivo instanceof Notebook notebook) {
+                    ps.setString(2, "NOTEBOOK");
                     ps.setString(9, notebook.getTarjetaGrafica());
                     ps.setInt(10, notebook.getRamGB());
                     ps.setNull(11, Types.INTEGER);
@@ -34,6 +35,7 @@ public class TechDAO {
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Smartphone smartphone) {
+                    ps.setString(2, "SMARTPHONE");
                     ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setInt(11, smartphone.getAlmacenamientoGB());
@@ -41,6 +43,7 @@ public class TechDAO {
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Consola consola) {
+                    ps.setString(2, "CONSOLA");
                     ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setNull(11, Types.INTEGER);
@@ -58,7 +61,7 @@ public class TechDAO {
 
     public ArrayList<Dispositivos> obtenerDispositivos() {
         ArrayList<Dispositivos> listaDispositivos = new ArrayList<>();
-        String sql = "SELECT id, codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido, id_cliente FROM dispositivos ORDER BY id ASC";
+        String sql = "SELECT id, codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_grafica, ram_gb, almacenamiento_gb, camara_mp, cantidad_controles, juego_incluido, id_cliente FROM dispositivos ORDER BY id ASC";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()) {
@@ -74,7 +77,7 @@ public class TechDAO {
                     int costoPieza = rs.getInt("costo_pieza");
                     int idCliente = rs.getInt("id_cliente");
                     if ("NOTEBOOK".equalsIgnoreCase(tipo)) {
-                        String tarjetaGrafica = rs.getString("trajeta_grafica");
+                        String tarjetaGrafica = rs.getString("tarjeta_grafica");
                         int ramGB = rs.getInt("ram_gb");
                         Dispositivos dispo = new Notebook(id, codigo, marca, modelo, estado, precioReparacion, tiempoDias, costoPieza, tarjetaGrafica, ramGB);
                         dispo.setIdCliente(idCliente);
@@ -100,7 +103,7 @@ public class TechDAO {
     }
 
     public boolean actualizarDispositivo(Dispositivos dispositivo) {
-        String sql = "UPDATE dispositivos SET codigo=?, tipo=?, marca=?, modelo=?, estado=?, precio_reparacion=?, tiempo_dias=?, costo_pieza=?, tarjeta_graifca=?, ram_gb=?, almacenamiento_gb=?, camara_mp=?, cantidad_controles=?, juego_incluido=?, id_cliente=? WHERE id=?";
+        String sql = "UPDATE dispositivos SET codigo=?, tipo=?, marca=?, modelo=?, estado=?, precio_reparacion=?, tiempo_dias=?, costo_pieza=?, tarjeta_grafica=?, ram_gb=?, almacenamiento_gb=?, camara_mp=?, cantidad_controles=?, juego_incluido=?, id_cliente=? WHERE id=?";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, dispositivo.getCodigo());
@@ -112,6 +115,7 @@ public class TechDAO {
                 ps.setInt(8, dispositivo.getCostoPieza());
                 ps.setInt(15, dispositivo.getIdCliente());
                 if (dispositivo instanceof Notebook notebook) {
+                    ps.setString(2, "NOTEBOOK");
                     ps.setString(9, notebook.getTarjetaGrafica());
                     ps.setInt(10, notebook.getRamGB());
                     ps.setNull(11, Types.INTEGER);
@@ -119,6 +123,7 @@ public class TechDAO {
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Smartphone smartphone) {
+                    ps.setString(2, "SMARTPHONE");
                     ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setInt(11, smartphone.getAlmacenamientoGB());
@@ -126,6 +131,7 @@ public class TechDAO {
                     ps.setNull(13, Types.INTEGER);
                     ps.setNull(14, Types.CHAR);
                 } else if (dispositivo instanceof Consola consola) {
+                    ps.setString(2, "CONSOLA");
                     ps.setNull(9, Types.VARCHAR);
                     ps.setNull(10, Types.INTEGER);
                     ps.setNull(11, Types.INTEGER);
