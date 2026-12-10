@@ -2,8 +2,8 @@
 CREATE TABLE clientes (
     id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     rut VARCHAR2(12) UNIQUE NOT NULL,
-    nombres VARCHAR2(50) NOT NULL,
-    apellidos VARCHAR2(50) NOT NULL,
+    nombre VARCHAR2(50) NOT NULL,
+    apellido VARCHAR2(50) NOT NULL,
     telefono VARCHAR2(15) NOT NULL,
     correo VARCHAR2(50) UNIQUE NOT NULL
 );
@@ -29,11 +29,24 @@ CREATE TABLE dispositivos (
     juego_incluido CHAR(1) CHECK (juego_incluido IN ('S', 'N')),
     id_cliente NUMBER REFERENCES clientes(id)
 );
+
 -- Creación de entidades
+INSERT INTO clientes(rut, nombre, apellido, telefono, correo) VALUES ('11.111.111-1', 'Marco','Orellana','+6399888766','mac.or@hotmail.pe'); 
+INSERT INTO clientes(rut, nombre, apellido, telefono, correo) VALUES ('22.333.444-5', 'Matias','Flores','+56998877762','matias.flo@gmail.com');
+INSERT INTO clientes(rut, nombre, apellido, telefono, correo) VALUES ('33.666.999-K', 'Franco','Peña','+5677744443','franco_p@yahoo.cl');
+
+INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb, id_cliente)
+VALUES ('D001', 'NOTEBOOK', 'Lenovo', 'LOQ AX15', 'Recibido' ,40000, 3, 20000, 'Intel Core i7', 16, 'Notebook', 3);
+
+INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp, id_cliente)
+VALUES ('D002', 'SMARTPHONE', 'IPhone', '14 Pro Max', 'Entregado', 50000, 4, 25000, 256, 50, 2);
+
+INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, cantidad_controles, juego_incluido, id_cliente)
+VALUES ('DOO3', 'CONSOLA', 'PlayStation', '3 Slim', 'Reparado', 20000, 3, 15000, 2, 'N', 1);
 
 -- Confirmación
 COMMIT;
+
 -- Mostrar todas las tablas
 SELECT * FROM clientes;
-
 SELECT * FROM dispositivos;

@@ -10,10 +10,10 @@ import com.techstore004d.et.model.Smartphone;
 
 public class TechController {
 
-    private TechDAO dispoDao;
+    private TechDAO techDao;
 
     public TechController(){
-        this.dispoDao = new TechDAO();
+        this.techDao = new TechDAO();
     }
 
     public boolean registrar_equipo(int id,String codigo,String tipo,String marca,String modelo,String estado,int precio_reparacion,int tiempo_dias,int costo_pieza,String tarjeta_graifca,int ram_gb,int almacenamiento_gb,int camara_mp,int cantidad_controles,boolean juego_incluido, int idCliente){
@@ -33,53 +33,34 @@ public class TechController {
             } if (cantidad >= 2) {
                 return false;
             }
-        try {
-            if ("NOTEBOOK".equalsIgnoreCase(tipo)){
-                Dispositivos nuevo = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
-<<<<<<< HEAD
-                nuevo.setIdCliente(idCliente);
-                return techDao.guardarDispositivo(nuevo);
-=======
-                return dispoDao.guardadDispositivo(nuevo);
->>>>>>> 4a774b13198ab999d07437d2fc47769143cc5df7
-
-            }
-            else if ("CONSOLA".equalsIgnoreCase(tipo)){
-                Dispositivos nuevo = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza ,cantidad_controles, juego_incluido);
-<<<<<<< HEAD
-                nuevo.setIdCliente(idCliente);
-                return techDao.guardarDispositivo(nuevo);
-=======
-                return dispoDao.guardadDispositivo(nuevo);
->>>>>>> 4a774b13198ab999d07437d2fc47769143cc5df7
-
-            }
-            else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
-                Dispositivos nuevo = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp);
-<<<<<<< HEAD
-                nuevo.setIdCliente(idCliente);
-                return techDao.guardarDispositivo(nuevo);
-=======
-                return dispoDao.guardadDispositivo(nuevo);
->>>>>>> 4a774b13198ab999d07437d2fc47769143cc5df7
-            }
-            else {
+            try {
+                if ("NOTEBOOK".equalsIgnoreCase(tipo)){
+                    Dispositivos nuevo = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
+                    nuevo.setIdCliente(idCliente);
+                    return techDao.guardarDispositivo(nuevo);
+                } else if ("CONSOLA".equalsIgnoreCase(tipo)){
+                    Dispositivos nuevo = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza ,cantidad_controles, juego_incluido);
+                    nuevo.setIdCliente(idCliente);
+                    return techDao.guardarDispositivo(nuevo);
+                } else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
+                    Dispositivos nuevo = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp);
+                    nuevo.setIdCliente(idCliente);
+                    return techDao.guardarDispositivo(nuevo);
+                } else {
+                    return false;
+                }
+            } catch (Exception e) {
+                System.out.println("error intente denuevo");
                 return false;
             }
-        } catch (Exception e) {
-            System.out.println("error intente denuevo");
-            return false;
-        }
     }
     public boolean actualizar_equipo(int id,String codigo,String tipo,String marca,String modelo,String estado,int precio_reparacion,int tiempo_dias,int costo_pieza,String tarjeta_graifca,int ram_gb,int almacenamiento_gb,int camara_mp,int cantidad_controles,boolean juego_incluido, int idCliente){
     if (id <= 0)return false;
         try {
             if ("NOTEBOOK".equalsIgnoreCase(tipo)){
-<<<<<<< HEAD
                 Dispositivos actualizate = new Notebook(id, codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
                 actualizate.setIdCliente(idCliente);
                 return techDao.actualizarDispositivo(actualizate);
-
             }
             else if ("CONSOLA".equalsIgnoreCase(tipo)){
                 Dispositivos actualizate = new Consola(id, codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza,cantidad_controles, juego_incluido);
@@ -91,22 +72,7 @@ public class TechController {
                 Dispositivos actualizate = new Smartphone(id, codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza, almacenamiento_gb, camara_mp);
                 actualizate.setIdCliente(idCliente);
                 return techDao.actualizarDispositivo(actualizate);
-=======
-                Dispositivos actualizate = new Notebook(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_graifca, ram_gb);
-                return dispoDao.actualizarDispositivo(actualizate);
-
-            }
-            else if ("CONSOLA".equalsIgnoreCase(tipo)){
-                Dispositivos actualizate = new Consola(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza,cantidad_controles, juego_incluido);
-                return dispoDao.actualizarDispositivo(actualizate);
-
-            }
-            else if ("SMARTPHONE".equalsIgnoreCase(tipo)){
-                Dispositivos actualizate = new Smartphone(codigo, marca, modelo, estado, precio_reparacion, tiempo_dias,costo_pieza, almacenamiento_gb, camara_mp);
-                return dispoDao.actualizarDispositivo(actualizate);
->>>>>>> 4a774b13198ab999d07437d2fc47769143cc5df7
-            }
-            else {
+            } else {
                 return false;
             }
         } catch (Exception e) {
@@ -115,11 +81,11 @@ public class TechController {
         }
     }
     public ArrayList<Dispositivos> obtener_equipos(){
-        return dispoDao.obtenerDispositivos();
+        return techDao.obtenerDispositivos();
     }
     public boolean eliminar_equipo(int id){
         if (id <= 0) return false;
-        return dispoDao.eliminarDispositivo(id);
+        return techDao.eliminarDispositivo(id);
     }
     
 }

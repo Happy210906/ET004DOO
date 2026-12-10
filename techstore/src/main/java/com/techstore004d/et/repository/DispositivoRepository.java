@@ -16,7 +16,7 @@ public class DispositivoRepository {
 
     public void registrar(Dispositivos dispo) {
         Objects.requireNonNull(dispo, "El dispositivo es obligatorio");
-        techDAO.guardadDispositivo(dispo);
+        techDAO.guardarDispositivo(dispo);
     }
 
     public ArrayList<Dispositivos> listar() {

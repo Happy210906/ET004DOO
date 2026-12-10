@@ -1,10 +1,5 @@
 package com.techstore004d.et;
-<<<<<<< HEAD
 import com.techstore004d.et.view.ViewTech;
-=======
-
-import com.techstore004d.et.view.viewTech;
->>>>>>> 4a774b13198ab999d07437d2fc47769143cc5df7
 
 import javafx.application.Application;
 import javafx.stage.Stage;
