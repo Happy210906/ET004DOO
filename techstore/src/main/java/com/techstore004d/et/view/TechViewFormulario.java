@@ -94,6 +94,29 @@ public class TechViewFormulario {
         cmbCliente.setPromptText("Selecciona el cliente: ");
         cmbCliente.getItems().addAll(clienteController.obtener_Clientes());
 
+        cmbCliente.setConverter(new javafx.util.StringConverter<Cliente>(){
+            public String toString(Cliente cliente){
+                if (cliente == null){ return " ";
+                }
+                return cliente.getNombre() + " " + cliente.getApellido();
+
+            }
+            public Cliente fromString(String string){
+                if (string == null || string.isBlank()){
+                    return null;
+                }
+                String buscado = string.trim();
+                return cmbCliente.getItems().stream().filter(c -> {
+                String nombre = c.getNombre() == null ? " " : c.getNombre().trim();
+                String apellido = c.getApellido() == null ? " " : c.getApellido().trim();
+                String nombre_apellido = (nombre + " " + apellido).trim();
+                return nombre_apellido .equalsIgnoreCase(buscado);})
+                .findFirst().orElse(null);
+            }
+        });
+
+        
+
         txtid = new TextField();
         txtid.setPromptText("Id dispositivo: ");
 
