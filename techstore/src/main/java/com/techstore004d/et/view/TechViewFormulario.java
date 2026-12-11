@@ -37,6 +37,8 @@ public class TechViewFormulario {
     private TextField txtRamgb;
     private TextField txtCantidadcontroles;
     private CheckBox chkJuegoIncluido;
+    private TextField txtcalcularpresupuesto;
+    private Button btncalcularpresupuesto;
     private Button btnguardar;
     private Label lblMensaje;
 
@@ -60,6 +62,7 @@ public class TechViewFormulario {
         txtPrecioreparacion.setText(String.valueOf(dispositivo.getPrecioReparacion()));
         txtTiempodias.setText(String.valueOf(dispositivo.getTiempoDias()));
         txtCostopiezas.setText(String.valueOf(dispositivo.getCostoPieza()));
+        txtcalcularpresupuesto.setText(String.valueOf(dispositivo.calcularPresupuestoReparacion()));
         if (dispositivo instanceof Notebook) {
             cmbTipo.setValue("NOTEBOOK");
             cmbTipo.fireEvent(new javafx.event.ActionEvent());
@@ -137,6 +140,22 @@ public class TechViewFormulario {
         txtCantidadcontroles.setPromptText("Cantidad de controles: ");
 
         chkJuegoIncluido = new CheckBox("¿Juego incluido?");
+
+        txtcalcularpresupuesto = new TextField();
+        txtcalcularpresupuesto.setPromptText("Precio total: ");
+        txtcalcularpresupuesto.setEditable(false);
+
+        btncalcularpresupuesto = new Button("Calcular presupuesto");
+        btncalcularpresupuesto.setOnAction(e -> {
+            try {
+                int precioreparacion = Integer.parseInt(txtPrecioreparacion.getText().trim());
+                int costopiezas = Integer.parseInt(txtCostopiezas.getText().trim());
+                int total = precioreparacion + costopiezas;
+                txtcalcularpresupuesto.setText(String.valueOf(total));
+            } catch (NumberFormatException ex) {
+                lblMensaje.setText("Ingresa numeros validos en el precio y el costo de las piezas.");
+            }
+        });
 
         cmbTipo.setOnAction(e -> {
             String elegido = cmbTipo.getValue();
@@ -260,6 +279,7 @@ public class TechViewFormulario {
                     txtRamgb.clear();
                     txtCantidadcontroles.clear();
                     chkJuegoIncluido.setSelected(false);
+                    txtcalcularpresupuesto.clear();
                     ((Stage) btnguardar.getScene().getWindow()).close();
                 } else{
                     lblMensaje.setText("No se pudieron guardar los datos.");
@@ -273,7 +293,7 @@ public class TechViewFormulario {
 
     public Scene formularioScene(){
         VBox vbox = new VBox(10);
-        vbox.getChildren().addAll(cmbCliente, txtid, cmbTipo, txtCodigo, txtMarca, txtModelo, cmbEstado, txtPrecioreparacion, txtTiempodias, txtCostopiezas, txtAlmacenamiento, txtCamaramp, txtTarjetagrafica, txtRamgb, txtCantidadcontroles, chkJuegoIncluido, btnguardar, lblMensaje);
+        vbox.getChildren().addAll(cmbCliente, txtid, cmbTipo, txtCodigo, txtMarca, txtModelo, cmbEstado, txtPrecioreparacion, txtTiempodias, txtCostopiezas, txtAlmacenamiento, txtCamaramp, txtTarjetagrafica, txtRamgb, txtCantidadcontroles, chkJuegoIncluido, btncalcularpresupuesto, txtcalcularpresupuesto, btnguardar, lblMensaje);
         Scene escena = new Scene(vbox, 450, 650);
         return escena;
     }

@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class ConexionDB {
     // Agregue la conexion con la base de datos (Oracle usuario_desarrollador) PK y FK y conexión JDBC
     // OPCIÓN A: En laboratorios Duoc
-    private static final String URL = "jdbc:oracle:thin:@localhost:1521:ORCL";
+    private static final String URL = "jdbc:oracle:thin:@localhost:1521:XE";
     // OPCIÓN B: En casa Docker
     // private static final String URL = "jdbc:oracle:thin:@//localhost:1521/FREEPDB1";
     private static final String USER = "usuario_desarrollador";
