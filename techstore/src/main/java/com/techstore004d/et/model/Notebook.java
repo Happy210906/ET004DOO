@@ -48,7 +48,7 @@ public class Notebook extends Dispositivos{
     }
 
     @Override
-    public void descripcionPropblema() {
-        super.descripcionPropblema();
+    public int calcularpresupuesto() {
+        return calcularPresupuestoReparacion();
     }
 }
