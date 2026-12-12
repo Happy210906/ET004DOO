@@ -48,7 +48,10 @@ public class Consola extends Dispositivos {
     }
 
     @Override
-    public void descripcionPropblema() {
-        super.descripcionPropblema();
+    public void descripcionProblema() {
+        super.descripcionProblema();
+    }
+    public String obtener_descripcion(){
+        return  "Consola" +"("+ getCodigo() + ")" + ": revisar placa ,Ventilador,controles o conexion de energia";
     }
 }

@@ -42,7 +42,7 @@ INSERT INTO CLIENTES(RUT,NOMBRE,APELLIDO,TELEFONO,CORREO) VALUES ('19.949.323-7'
 INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, tarjeta_grafica, ram_gb, id_cliente) VALUES ('D001', 'NOTEBOOK', 'Lenovo', 'LOQ AX15', 'Recibido' ,40000, 3, 20000, 'Intel Core i7', 16, 3);
 INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, almacenamiento_gb, camara_mp, id_cliente) VALUES ('D002', 'SMARTPHONE', 'IPhone', '14 Pro Max', 'Entregado', 50000, 4, 25000, 256, 50, 2);
 INSERT INTO dispositivos (codigo, tipo, marca, modelo, estado, precio_reparacion, tiempo_dias, costo_pieza, cantidad_controles, juego_incluido, id_cliente) VALUES ('D003', 'CONSOLA', 'PlayStation', '3 Slim', 'Reparado', 20000, 3, 15000, 2, 'N', 1);
-INSERT INTO DISPOSITIVOS (CODIGO,TIPO,MARCA,MODELO,ESTADO,PRECIO_REPARACION,TIEMPO_DIAS,COSTO_PIEZA,CANTIDAD_CONTROLES,JUEGO_INCLUIDO,ID_CLIENTE) VALUES ('DOO4','CONSOLA','PlayStation','3 Slim','Reparado',4000,5,80000,2,'S',4);
+INSERT INTO DISPOSITIVOS (CODIGO,TIPO,MARCA,MODELO,ESTADO,PRECIO_REPARACION,TIEMPO_DIAS,COSTO_PIEZA,CANTIDAD_CONTROLES,JUEGO_INCLUIDO,ID_CLIENTE) VALUES ('DOO4','CONSOLA','PlayStation','5','Reparado',4000,5,80000,2,'S',4);
 -- Confirmación
 COMMIT;
 

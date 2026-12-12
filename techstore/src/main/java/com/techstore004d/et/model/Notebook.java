@@ -48,7 +48,11 @@ public class Notebook extends Dispositivos{
     }
 
     @Override
-    public void descripcionPropblema() {
-        super.descripcionPropblema();
+    public void descripcionProblema() {
+        super.descripcionProblema();
+    }
+
+    public String obtener_descripcion(){
+        return  "Notebook" +"("+ getCodigo() + ")" + ": revisar placa ,bateria ,pantalla o sistema";
     }
 }

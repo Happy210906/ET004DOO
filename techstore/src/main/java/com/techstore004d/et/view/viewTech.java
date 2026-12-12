@@ -27,10 +27,12 @@ public class ViewTech{
     private ObservableList<Dispositivos> listaCompleta;
     private HBox hboxbotones;
     private Label lbldetalles;
+    private Label lblMensaje;
 
     public ViewTech(){
         techController = new TechController();
         configurarTabla();
+        lblMensaje = new Label();
         configurarbuscador();
         lbldetalles = new Label();
         cargarDispositivos();
@@ -158,6 +160,20 @@ public class ViewTech{
         cargarDispositivos();
         });
 
+        Button btnProblema = new Button("Ver problema");
+        btnProblema.setOnAction(e -> {
+        Dispositivos dispositivo = tablaDispositivos.getSelectionModel().getSelectedItem();
+        if (dispositivo == null) {
+            lblMensaje.setText("Selecciona un dispositivo");
+            return;}  
+        String estado = dispositivo.getEstado() != null ? dispositivo.getEstado().trim().toLowerCase() : "";
+        if (estado.equals("entregado") || estado.equals("reparado")){
+            lblMensaje.setText("Dispositivo " + dispositivo.getEstado());
+            return;
+        }
+        lblMensaje.setText(dispositivo.obtener_descripcion());
+        });
+
         Button btneliminar = new Button("Eliminar");
         btneliminar.setOnAction(e -> {
         Dispositivos seleccionado = tablaDispositivos.getSelectionModel().getSelectedItem();
@@ -178,14 +194,16 @@ public class ViewTech{
         });
 
         hboxbotones = new HBox(10);
-        hboxbotones.getChildren().addAll(btnnuevo, btneditar, btneliminar);
+        hboxbotones.getChildren().addAll(btnnuevo, btneditar, btneliminar,btnProblema);
     }
 
     public Scene dispositivosScene(){
-        VBox contenedor = new VBox(10, txtbuscar, hboxbotones, tablaDispositivos);
+        VBox contenedor = new VBox(10, txtbuscar, hboxbotones, tablaDispositivos,lbldetalles,lblMensaje);
 
         Scene escena = new Scene(contenedor, 800, 600);
 
         return escena;
     }
+
+
 }

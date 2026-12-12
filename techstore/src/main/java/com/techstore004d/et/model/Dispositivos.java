@@ -107,7 +107,10 @@ public abstract class Dispositivos implements ProblemaDispositivo{
     public abstract String getDetalles();
 
     @Override 
-    public void descripcionPropblema() {
-        System.out.println("Descripción del problema");
+    public void descripcionProblema() {
+    }
+
+    public String obtener_descripcion(){
+        return "revision de dispostivo";
     }
 }

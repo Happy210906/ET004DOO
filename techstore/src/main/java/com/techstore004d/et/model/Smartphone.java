@@ -48,7 +48,10 @@ public class Smartphone extends Dispositivos{
     }
 
     @Override
-    public void descripcionPropblema() {
-        super.descripcionPropblema();
+    public void descripcionProblema() {
+        super.descripcionProblema();
+    }
+    public String obtener_descripcion(){
+        return  "Smartphone" +"("+ getCodigo() + ")" + ": revisar bateria ,pantalla o camara ";
     }
 }
