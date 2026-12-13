@@ -110,8 +110,6 @@ public abstract class Dispositivos implements CalcularDinero{
     public int calcularpresupuesto() {
         return calcularPresupuestoReparacion();
     }
-    public void descripcionProblema() {
-    }
 
     public String obtener_descripcion(){
         return "revision de dispostivo";

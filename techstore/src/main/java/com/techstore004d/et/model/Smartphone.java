@@ -47,13 +47,10 @@ public class Smartphone extends Dispositivos{
         return "Almacenamiento" + getAlmacenamientoGB() + " GB | Cámara: " + getCamaraMp() + " Mp";
     }
 
-    @Override
-    public void descripcionProblema() {
-        super.descripcionProblema();
-    }
     public String obtener_descripcion(){
         return  "Smartphone" +"("+ getCodigo() + ")" + ": revisar bateria ,pantalla o camara ";
     }
+    
     public int calcularpresupuesto() {
         return calcularPresupuestoReparacion();
     }

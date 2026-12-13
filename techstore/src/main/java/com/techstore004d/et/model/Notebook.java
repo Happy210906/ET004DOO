@@ -51,9 +51,6 @@ public class Notebook extends Dispositivos{
     public int calcularpresupuesto() {
         return calcularPresupuestoReparacion();
     }
-    public void descripcionProblema() {
-        super.descripcionProblema();
-    }
 
     public String obtener_descripcion(){
         return  "Notebook" +"("+ getCodigo() + ")" + ": revisar placa ,bateria ,pantalla o sistema";
