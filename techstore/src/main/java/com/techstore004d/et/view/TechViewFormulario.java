@@ -294,7 +294,7 @@ public class TechViewFormulario {
     public Scene formularioScene(){
         VBox vbox = new VBox(10);
         vbox.getChildren().addAll(cmbCliente, txtid, cmbTipo, txtCodigo, txtMarca, txtModelo, cmbEstado, txtPrecioreparacion, txtTiempodias, txtCostopiezas, txtAlmacenamiento, txtCamaramp, txtTarjetagrafica, txtRamgb, txtCantidadcontroles, chkJuegoIncluido, btncalcularpresupuesto, txtcalcularpresupuesto, btnguardar, lblMensaje);
-        Scene escena = new Scene(vbox, 450, 650);
+        Scene escena = new Scene(vbox, 450, 700);
         return escena;
     }
 

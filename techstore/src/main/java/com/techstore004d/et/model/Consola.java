@@ -51,4 +51,10 @@ public class Consola extends Dispositivos {
     public int calcularpresupuesto() {
         return calcularPresupuestoReparacion();
     }
+    public void descripcionProblema() {
+        super.descripcionProblema();
+    }
+    public String obtener_descripcion(){
+        return  "Consola" +"("+ getCodigo() + ")" + ": revisar placa ,Ventilador,controles o conexion de energia";
+    }
 }
