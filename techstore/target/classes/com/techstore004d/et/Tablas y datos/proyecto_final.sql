@@ -20,10 +20,10 @@ CREATE TABLE dispositivos (
     estado VARCHAR2(9) NOT NULL CHECK (estado IN ('Recibido', 'Reparado', 'Entregado')),
     precio_reparacion NUMBER(6) NOT NULL CHECK (precio_reparacion BETWEEN 1000 AND 999999),
     tiempo_dias NUMBER(2) NOT NULL CHECK (tiempo_dias BETWEEN 0 AND 30),
-    costo_pieza NUMBER(6) NOT NULL CHECK (costo_pieza BETWEEN 10000 AND 999999),
+    costo_pieza NUMBER(6) NOT NULL CHECK (costo_pieza BETWEEN 1000 AND 999999),
     -- Elementos notebook
     tarjeta_grafica VARCHAR2(100),
-    ram_gb NUMBER(2) CHECK (ram_gb BETWEEN 16 AND 64),
+    ram_gb NUMBER(2) CHECK (ram_gb BETWEEN 4 AND 64),
     -- Elementos smartphone
     almacenamiento_gb NUMBER(3) CHECK (almacenamiento_gb BETWEEN 8 AND 256),
     camara_mp NUMBER(3) CHECK (camara_mp BETWEEN 50 AND 400),
